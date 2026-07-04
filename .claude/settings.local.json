@@ -1,0 +1,17 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(dir \"C:\\\\Users\\\\Admin\\\\Downloads\\\\website 1\")",
+      "PowerShell($root = \"C:\\\\Users\\\\Admin\\\\Downloads\\\\website 1\"; $src = \"C:\\\\Users\\\\Admin\\\\Downloads\"; New-Item -ItemType Directory -Force -Path \"$root\\\\src\\\\routes\",\"$root\\\\src\\\\lib\",\"$root\\\\src\\\\components\",\"$root\\\\src\\\\hooks\" | Out-Null; \"ok\")",
+      "PowerShell(\\(Get-Command bun -ErrorAction SilentlyContinue\\).Source; \\(Get-Command npm -ErrorAction SilentlyContinue\\).Source; \\(Get-Command node -ErrorAction SilentlyContinue\\).Source)",
+      "PowerShell(irm bun.sh/install.ps1 | iex)",
+      "Read(//c/Users/Admin/AppData/Local/Temp/claude/C--Users-Admin-Downloads-website-1/fae1eb73-3ab4-4771-b703-62d0ba7f449e/tasks/**)",
+      "Bash(bun run *)",
+      "Bash(grep -iE \"kids|shoe|sneak|\\\\.\\(jpg|png|webp\\)$\")",
+      "Bash(mkdir -p \"C:/Users/Admin/Downloads/website 1/public\" && cp \"C:/Users/Admin/Downloads/kids collection.png\" \"C:/Users/Admin/Downloads/website 1/public/kids-collection.png\" && ls \"C:/Users/Admin/Downloads/website 1/public/\")",
+      "Skill(run)",
+      "Skill(run:*)",
+      "Bash(npm run *)"
+    ]
+  }
+}
