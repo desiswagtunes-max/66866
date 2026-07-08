@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as WomenRouteImport } from './routes/women'
 import { Route as SportsRouteImport } from './routes/sports'
+import { Route as SignupRouteImport } from './routes/signup'
 import { Route as ShopRouteImport } from './routes/shop'
 import { Route as ShippingPolicyRouteImport } from './routes/shipping-policy'
 import { Route as ReturnPolicyRouteImport } from './routes/return-policy'
@@ -19,9 +20,13 @@ import { Route as PricingRouteImport } from './routes/pricing'
 import { Route as NewArrivalsRouteImport } from './routes/new-arrivals'
 import { Route as MethodologyRouteImport } from './routes/methodology'
 import { Route as MenRouteImport } from './routes/men'
+import { Route as LoginRouteImport } from './routes/login'
 import { Route as KidsRouteImport } from './routes/kids'
+import { Route as JourneyRouteImport } from './routes/journey'
+import { Route as ForgotPasswordRouteImport } from './routes/forgot-password'
 import { Route as FeaturesRouteImport } from './routes/features'
 import { Route as FaqRouteImport } from './routes/faq'
+import { Route as DashboardRouteImport } from './routes/dashboard'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as BlogRouteImport } from './routes/blog'
 import { Route as AuthRouteImport } from './routes/auth'
@@ -40,6 +45,11 @@ const WomenRoute = WomenRouteImport.update({
 const SportsRoute = SportsRouteImport.update({
   id: '/sports',
   path: '/sports',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SignupRoute = SignupRouteImport.update({
+  id: '/signup',
+  path: '/signup',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ShopRoute = ShopRouteImport.update({
@@ -82,9 +92,24 @@ const MenRoute = MenRouteImport.update({
   path: '/men',
   getParentRoute: () => rootRouteImport,
 } as any)
+const LoginRoute = LoginRouteImport.update({
+  id: '/login',
+  path: '/login',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const KidsRoute = KidsRouteImport.update({
   id: '/kids',
   path: '/kids',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const JourneyRoute = JourneyRouteImport.update({
+  id: '/journey',
+  path: '/journey',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ForgotPasswordRoute = ForgotPasswordRouteImport.update({
+  id: '/forgot-password',
+  path: '/forgot-password',
   getParentRoute: () => rootRouteImport,
 } as any)
 const FeaturesRoute = FeaturesRouteImport.update({
@@ -95,6 +120,11 @@ const FeaturesRoute = FeaturesRouteImport.update({
 const FaqRoute = FaqRouteImport.update({
   id: '/faq',
   path: '/faq',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DashboardRoute = DashboardRouteImport.update({
+  id: '/dashboard',
+  path: '/dashboard',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ContactRoute = ContactRouteImport.update({
@@ -149,9 +179,13 @@ export interface FileRoutesByFullPath {
   '/auth': typeof AuthRoute
   '/blog': typeof BlogRoute
   '/contact': typeof ContactRoute
+  '/dashboard': typeof DashboardRoute
   '/faq': typeof FaqRoute
   '/features': typeof FeaturesRoute
+  '/forgot-password': typeof ForgotPasswordRoute
+  '/journey': typeof JourneyRoute
   '/kids': typeof KidsRoute
+  '/login': typeof LoginRoute
   '/men': typeof MenRoute
   '/methodology': typeof MethodologyRoute
   '/new-arrivals': typeof NewArrivalsRoute
@@ -160,6 +194,7 @@ export interface FileRoutesByFullPath {
   '/return-policy': typeof ReturnPolicyRoute
   '/shipping-policy': typeof ShippingPolicyRoute
   '/shop': typeof ShopRoute
+  '/signup': typeof SignupRoute
   '/sports': typeof SportsRoute
   '/women': typeof WomenRoute
   '/api/auth': typeof ApiAuthRoute
@@ -173,9 +208,13 @@ export interface FileRoutesByTo {
   '/auth': typeof AuthRoute
   '/blog': typeof BlogRoute
   '/contact': typeof ContactRoute
+  '/dashboard': typeof DashboardRoute
   '/faq': typeof FaqRoute
   '/features': typeof FeaturesRoute
+  '/forgot-password': typeof ForgotPasswordRoute
+  '/journey': typeof JourneyRoute
   '/kids': typeof KidsRoute
+  '/login': typeof LoginRoute
   '/men': typeof MenRoute
   '/methodology': typeof MethodologyRoute
   '/new-arrivals': typeof NewArrivalsRoute
@@ -184,6 +223,7 @@ export interface FileRoutesByTo {
   '/return-policy': typeof ReturnPolicyRoute
   '/shipping-policy': typeof ShippingPolicyRoute
   '/shop': typeof ShopRoute
+  '/signup': typeof SignupRoute
   '/sports': typeof SportsRoute
   '/women': typeof WomenRoute
   '/api/auth': typeof ApiAuthRoute
@@ -198,9 +238,13 @@ export interface FileRoutesById {
   '/auth': typeof AuthRoute
   '/blog': typeof BlogRoute
   '/contact': typeof ContactRoute
+  '/dashboard': typeof DashboardRoute
   '/faq': typeof FaqRoute
   '/features': typeof FeaturesRoute
+  '/forgot-password': typeof ForgotPasswordRoute
+  '/journey': typeof JourneyRoute
   '/kids': typeof KidsRoute
+  '/login': typeof LoginRoute
   '/men': typeof MenRoute
   '/methodology': typeof MethodologyRoute
   '/new-arrivals': typeof NewArrivalsRoute
@@ -209,6 +253,7 @@ export interface FileRoutesById {
   '/return-policy': typeof ReturnPolicyRoute
   '/shipping-policy': typeof ShippingPolicyRoute
   '/shop': typeof ShopRoute
+  '/signup': typeof SignupRoute
   '/sports': typeof SportsRoute
   '/women': typeof WomenRoute
   '/api/auth': typeof ApiAuthRoute
@@ -224,9 +269,13 @@ export interface FileRouteTypes {
     | '/auth'
     | '/blog'
     | '/contact'
+    | '/dashboard'
     | '/faq'
     | '/features'
+    | '/forgot-password'
+    | '/journey'
     | '/kids'
+    | '/login'
     | '/men'
     | '/methodology'
     | '/new-arrivals'
@@ -235,6 +284,7 @@ export interface FileRouteTypes {
     | '/return-policy'
     | '/shipping-policy'
     | '/shop'
+    | '/signup'
     | '/sports'
     | '/women'
     | '/api/auth'
@@ -248,9 +298,13 @@ export interface FileRouteTypes {
     | '/auth'
     | '/blog'
     | '/contact'
+    | '/dashboard'
     | '/faq'
     | '/features'
+    | '/forgot-password'
+    | '/journey'
     | '/kids'
+    | '/login'
     | '/men'
     | '/methodology'
     | '/new-arrivals'
@@ -259,6 +313,7 @@ export interface FileRouteTypes {
     | '/return-policy'
     | '/shipping-policy'
     | '/shop'
+    | '/signup'
     | '/sports'
     | '/women'
     | '/api/auth'
@@ -272,9 +327,13 @@ export interface FileRouteTypes {
     | '/auth'
     | '/blog'
     | '/contact'
+    | '/dashboard'
     | '/faq'
     | '/features'
+    | '/forgot-password'
+    | '/journey'
     | '/kids'
+    | '/login'
     | '/men'
     | '/methodology'
     | '/new-arrivals'
@@ -283,6 +342,7 @@ export interface FileRouteTypes {
     | '/return-policy'
     | '/shipping-policy'
     | '/shop'
+    | '/signup'
     | '/sports'
     | '/women'
     | '/api/auth'
@@ -297,9 +357,13 @@ export interface RootRouteChildren {
   AuthRoute: typeof AuthRoute
   BlogRoute: typeof BlogRoute
   ContactRoute: typeof ContactRoute
+  DashboardRoute: typeof DashboardRoute
   FaqRoute: typeof FaqRoute
   FeaturesRoute: typeof FeaturesRoute
+  ForgotPasswordRoute: typeof ForgotPasswordRoute
+  JourneyRoute: typeof JourneyRoute
   KidsRoute: typeof KidsRoute
+  LoginRoute: typeof LoginRoute
   MenRoute: typeof MenRoute
   MethodologyRoute: typeof MethodologyRoute
   NewArrivalsRoute: typeof NewArrivalsRoute
@@ -308,6 +372,7 @@ export interface RootRouteChildren {
   ReturnPolicyRoute: typeof ReturnPolicyRoute
   ShippingPolicyRoute: typeof ShippingPolicyRoute
   ShopRoute: typeof ShopRoute
+  SignupRoute: typeof SignupRoute
   SportsRoute: typeof SportsRoute
   WomenRoute: typeof WomenRoute
   ApiAuthRoute: typeof ApiAuthRoute
@@ -330,6 +395,13 @@ declare module '@tanstack/react-router' {
       path: '/sports'
       fullPath: '/sports'
       preLoaderRoute: typeof SportsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/signup': {
+      id: '/signup'
+      path: '/signup'
+      fullPath: '/signup'
+      preLoaderRoute: typeof SignupRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/shop': {
@@ -388,11 +460,32 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof MenRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/login': {
+      id: '/login'
+      path: '/login'
+      fullPath: '/login'
+      preLoaderRoute: typeof LoginRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/kids': {
       id: '/kids'
       path: '/kids'
       fullPath: '/kids'
       preLoaderRoute: typeof KidsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/journey': {
+      id: '/journey'
+      path: '/journey'
+      fullPath: '/journey'
+      preLoaderRoute: typeof JourneyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/forgot-password': {
+      id: '/forgot-password'
+      path: '/forgot-password'
+      fullPath: '/forgot-password'
+      preLoaderRoute: typeof ForgotPasswordRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/features': {
@@ -407,6 +500,13 @@ declare module '@tanstack/react-router' {
       path: '/faq'
       fullPath: '/faq'
       preLoaderRoute: typeof FaqRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/dashboard': {
+      id: '/dashboard'
+      path: '/dashboard'
+      fullPath: '/dashboard'
+      preLoaderRoute: typeof DashboardRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/contact': {
@@ -481,9 +581,13 @@ const rootRouteChildren: RootRouteChildren = {
   AuthRoute: AuthRoute,
   BlogRoute: BlogRoute,
   ContactRoute: ContactRoute,
+  DashboardRoute: DashboardRoute,
   FaqRoute: FaqRoute,
   FeaturesRoute: FeaturesRoute,
+  ForgotPasswordRoute: ForgotPasswordRoute,
+  JourneyRoute: JourneyRoute,
   KidsRoute: KidsRoute,
+  LoginRoute: LoginRoute,
   MenRoute: MenRoute,
   MethodologyRoute: MethodologyRoute,
   NewArrivalsRoute: NewArrivalsRoute,
@@ -492,6 +596,7 @@ const rootRouteChildren: RootRouteChildren = {
   ReturnPolicyRoute: ReturnPolicyRoute,
   ShippingPolicyRoute: ShippingPolicyRoute,
   ShopRoute: ShopRoute,
+  SignupRoute: SignupRoute,
   SportsRoute: SportsRoute,
   WomenRoute: WomenRoute,
   ApiAuthRoute: ApiAuthRoute,

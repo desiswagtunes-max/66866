@@ -239,6 +239,73 @@ function LandingPage() {
         </div>
       </section>
 
+      {/* Solution Section */}
+      <section className="py-20 px-4 bg-gradient-to-br from-indigo-50 via-white to-cyan-50 relative z-10">
+        <div className="max-w-4xl mx-auto">
+          <div className="grid md:grid-cols-2 gap-12 items-center">
+            {/* Left side - Solution Title and Description */}
+            <div>
+              <h2 className="font-heading text-4xl md:text-5xl font-medium text-slate-900 mb-4">
+                Meet your personal AI career coach
+              </h2>
+              <p className="text-lg text-slate-600 mb-8">
+                Stop spinning your wheels in tutorial hell. Get a personalized AI coach that creates custom learning paths, breaks down complex concepts, and keeps you accountable until you ship real projects.
+              </p>
+              <a
+                href="/auth"
+                className="inline-flex items-center gap-2 px-6 py-3 bg-indigo-600 text-white rounded-lg hover:bg-indigo-700 transition-colors font-semibold"
+              >
+                Start Free Today
+                <ArrowRight className="h-5 w-5" />
+              </a>
+            </div>
+
+            {/* Right side - Key Points */}
+            <div className="space-y-4">
+              <div className="flex items-start gap-4 bg-white p-4 rounded-lg border border-slate-200 hover:shadow-md transition-shadow">
+                <CheckCircle2 className="h-6 w-6 text-indigo-600 flex-shrink-0 mt-1" />
+                <div>
+                  <h3 className="font-semibold text-slate-900 mb-1">Creates a custom learning path</h3>
+                  <p className="text-sm text-slate-600">Based on your goal and available time</p>
+                </div>
+              </div>
+
+              <div className="flex items-start gap-4 bg-white p-4 rounded-lg border border-slate-200 hover:shadow-md transition-shadow">
+                <CheckCircle2 className="h-6 w-6 text-indigo-600 flex-shrink-0 mt-1" />
+                <div>
+                  <h3 className="font-semibold text-slate-900 mb-1">Breaks your goal into weekly tasks</h3>
+                  <p className="text-sm text-slate-600">Specific, actionable steps every week</p>
+                </div>
+              </div>
+
+              <div className="flex items-start gap-4 bg-white p-4 rounded-lg border border-slate-200 hover:shadow-md transition-shadow">
+                <CheckCircle2 className="h-6 w-6 text-indigo-600 flex-shrink-0 mt-1" />
+                <div>
+                  <h3 className="font-semibold text-slate-900 mb-1">Gives projects, exercises & feedback</h3>
+                  <p className="text-sm text-slate-600">Learn by building real things</p>
+                </div>
+              </div>
+
+              <div className="flex items-start gap-4 bg-white p-4 rounded-lg border border-slate-200 hover:shadow-md transition-shadow">
+                <CheckCircle2 className="h-6 w-6 text-indigo-600 flex-shrink-0 mt-1" />
+                <div>
+                  <h3 className="font-semibold text-slate-900 mb-1">Tracks your progress</h3>
+                  <p className="text-sm text-slate-600">See exactly how much you're improving</p>
+                </div>
+              </div>
+
+              <div className="flex items-start gap-4 bg-white p-4 rounded-lg border border-slate-200 hover:shadow-md transition-shadow">
+                <CheckCircle2 className="h-6 w-6 text-indigo-600 flex-shrink-0 mt-1" />
+                <div>
+                  <h3 className="font-semibold text-slate-900 mb-1">Helps you build portfolio-ready projects</h3>
+                  <p className="text-sm text-slate-600">Projects that land you real opportunities</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* How It Works Section */}
       <section className="py-20 px-4 bg-white relative z-10">
         <div className="max-w-6xl mx-auto">
@@ -691,16 +758,25 @@ function LandingPage() {
         </div>
       </section>
 
-      {/* Footer CTA */}
-      <section className="py-16 px-4 bg-indigo-600">
+      {/* CTA Section */}
+      <section className="py-24 px-4 bg-gradient-to-r from-indigo-600 via-indigo-700 to-cyan-600 relative z-10">
         <div className="max-w-4xl mx-auto text-center">
-          <h2 className="font-heading text-3xl md:text-4xl font-semibold text-white mb-6">
-            Ready to stop studying and start becoming?
+          <h2 className="font-heading text-4xl md:text-5xl font-semibold text-white mb-8">
+            Ready to become the person you are studying to be?
           </h2>
-          <button className="px-8 py-4 bg-white text-indigo-600 rounded-lg hover:bg-slate-100 transition-colors font-semibold flex items-center gap-2 mx-auto text-lg">
-            Start Your Journey
+          <p className="text-xl text-indigo-100 mb-10 max-w-2xl mx-auto">
+            Stop spinning your wheels. Start shipping real projects. Your personalized AI coach is ready.
+          </p>
+          <a
+            href="/auth"
+            className="inline-flex px-8 py-4 bg-white text-indigo-600 rounded-lg hover:bg-slate-100 transition-all font-semibold flex items-center gap-2 text-lg shadow-xl hover:shadow-2xl"
+          >
+            Start My AI Roadmap
             <ArrowRight className="h-5 w-5" />
-          </button>
+          </a>
+          <p className="text-indigo-100 text-sm mt-6">
+            Join 1000+ students who shipped their first project
+          </p>
         </div>
       </section>
 

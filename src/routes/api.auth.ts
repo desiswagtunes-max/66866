@@ -58,9 +58,21 @@ function generateUserId(): string {
 }
 
 export const Route = createFileRoute("/api/auth")({
-  methods: ["POST"],
+  methods: ["POST", "OPTIONS"],
   validateSearch: () => ({}),
   async handler({ request }) {
+    // Handle CORS preflight
+    if (request.method === "OPTIONS") {
+      return new Response(null, {
+        status: 204,
+        headers: {
+          "Access-Control-Allow-Origin": "*",
+          "Access-Control-Allow-Methods": "POST, OPTIONS",
+          "Access-Control-Allow-Headers": "Content-Type",
+        },
+      });
+    }
+
     try {
       let body: any;
       try {
