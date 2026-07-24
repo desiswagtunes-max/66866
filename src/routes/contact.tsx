@@ -1,286 +1,157 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { Mail, Phone, MapPin, Send, CheckCircle2, AlertCircle } from "lucide-react";
+import { Mail, Phone, MapPin, Clock, Send, CheckCircle2 } from "lucide-react";
 import { useState } from "react";
+import { CoffeeNav } from "../components/CoffeeNav";
+import { CoffeeFooter } from "../components/CoffeeFooter";
 
 export const Route = createFileRoute("/contact")({
   head: () => ({
     meta: [
-      { title: "Contact - FORGE AI" },
-      { name: "description", content: "Get in touch with the FORGE AI team." },
+      { title: "Visit Us — Refresh Coffee" },
+      { name: "description", content: "Find us, call us, or send a message. We'd love to pour you a cup." },
     ],
   }),
   component: ContactPage,
 });
 
-function AnimatedBackground() {
-  return (
-    <div className="fixed inset-0 pointer-events-none overflow-hidden">
-      <div className="absolute top-0 left-1/4 w-96 h-96 bg-indigo-400/20 rounded-full mix-blend-multiply filter blur-3xl animate-blob"></div>
-      <div className="absolute top-1/3 right-1/4 w-96 h-96 bg-cyan-400/20 rounded-full mix-blend-multiply filter blur-3xl animate-blob animation-delay-2s"></div>
-      <div className="absolute bottom-0 left-1/2 w-96 h-96 bg-indigo-300/20 rounded-full mix-blend-multiply filter blur-3xl animate-blob animation-delay-4s"></div>
-    </div>
-  );
-}
-
 function ContactPage() {
-  const [formData, setFormData] = useState({ name: "", email: "", message: "" });
-  const [loading, setLoading] = useState(false);
-  const [success, setSuccess] = useState(false);
-  const [error, setError] = useState("");
+  const [sent, setSent] = useState(false);
 
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
-    const { name, value } = e.target;
-    setFormData(prev => ({ ...prev, [name]: value }));
-    setError("");
-  };
-
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-
-    // Validation
-    if (!formData.name.trim()) {
-      setError("Please enter your name");
-      return;
-    }
-    if (!formData.email.trim()) {
-      setError("Please enter your email");
-      return;
-    }
-    if (!formData.email.includes("@")) {
-      setError("Please enter a valid email");
-      return;
-    }
-    if (!formData.message.trim()) {
-      setError("Please enter a message");
-      return;
-    }
-
-    setLoading(true);
-    setError("");
-
-    try {
-      // Simulate API call
-      await new Promise(resolve => setTimeout(resolve, 1500));
-
-      // Store message in localStorage (mock database)
-      const messages = JSON.parse(localStorage.getItem("contactMessages") || "[]");
-      messages.push({
-        ...formData,
-        timestamp: new Date().toISOString(),
-        id: Date.now()
-      });
-      localStorage.setItem("contactMessages", JSON.stringify(messages));
-
-      setSuccess(true);
-      setFormData({ name: "", email: "", message: "" });
-
-      // Hide success message after 5 seconds
-      setTimeout(() => setSuccess(false), 5000);
-    } catch (err) {
-      setError("Failed to send message. Please try again.");
-    } finally {
-      setLoading(false);
-    }
-  };
+  const details = [
+    { icon: MapPin, label: "Find us", value: "84 Maple Street, Portland, OR 97205" },
+    { icon: Phone, label: "Call us", value: "+1 (503) 555-BREW" },
+    { icon: Mail, label: "Email us", value: "hello@refreshcoffee.com" },
+    { icon: Clock, label: "Hours", value: "Mon–Fri 6:30a–8p · Sat–Sun 7:30a–9p" },
+  ];
 
   return (
-    <div className="bg-slate-50 relative min-h-screen">
-      <AnimatedBackground />
+    <div className="bg-background">
+      <CoffeeNav />
 
-      <nav className="sticky top-0 z-40 bg-white/80 backdrop-blur-md border-b border-slate-200">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
-          <a href="/" className="font-heading text-2xl font-semibold text-slate-900">
-            FORGE<span className="text-indigo-600">.AI</span>
-          </a>
-          <div className="flex items-center gap-4">
-            <a href="/" className="text-sm text-slate-600 hover:text-slate-900">Home</a>
-            <a href="/auth" className="px-4 py-2 bg-indigo-600 text-white rounded-lg hover:bg-indigo-700 transition-colors text-sm">
-              Sign In
-            </a>
-          </div>
+      {/* Header */}
+      <section className="border-b border-border bg-cream">
+        <div className="mx-auto max-w-7xl px-4 py-16 text-center sm:px-6 lg:px-8">
+          <p className="text-sm font-semibold uppercase tracking-widest text-caramel">Visit Us</p>
+          <h1 className="mt-3 font-heading text-5xl font-semibold text-espresso md:text-6xl">
+            Come say hello
+          </h1>
+          <p className="mx-auto mt-4 max-w-xl text-lg text-mocha/70">
+            Whether you have a question, a wholesale inquiry, or just want to chat about beans — we're
+            all ears.
+          </p>
         </div>
-      </nav>
+      </section>
 
-      <section className="py-20 px-4 relative z-10">
-        <div className="max-w-4xl mx-auto">
-          <div className="text-center mb-16">
-            <h1 className="font-heading text-5xl md:text-6xl font-medium text-slate-900 italic mb-4">
-              Get in Touch
-            </h1>
-            <p className="text-xl text-slate-600">
-              Have questions? We'd love to hear from you.
+      <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
+        <div className="grid gap-12 lg:grid-cols-2">
+          {/* Details */}
+          <div>
+            <h2 className="font-heading text-3xl font-semibold text-espresso">Get in touch</h2>
+            <p className="mt-3 text-mocha/70">
+              Drop by the café or reach out any way you like. We usually reply within a day.
             </p>
+
+            <div className="mt-8 space-y-5">
+              {details.map((d) => (
+                <div key={d.label} className="flex items-start gap-4 rounded-2xl border border-border bg-foam p-5">
+                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-espresso text-cream">
+                    <d.icon className="h-5 w-5" />
+                  </span>
+                  <div>
+                    <p className="text-sm font-semibold text-caramel">{d.label}</p>
+                    <p className="mt-0.5 text-mocha">{d.value}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            <div className="mt-8 overflow-hidden rounded-2xl border border-border">
+              <img
+                src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?w=900&h=500&fit=crop"
+                alt="Inside the Refresh Coffee café"
+                className="h-56 w-full object-cover"
+              />
+            </div>
           </div>
 
-          <div className="grid md:grid-cols-2 gap-12">
-            {/* Contact Information */}
-            <div className="space-y-8">
-              <div className="bg-white rounded-xl p-6 border border-slate-200 shadow-sm">
-                <div className="flex items-start gap-4 mb-6">
-                  <div className="bg-indigo-100 p-3 rounded-lg">
-                    <Mail className="h-6 w-6 text-indigo-600" />
-                  </div>
-                  <div>
-                    <h3 className="font-semibold text-slate-900 mb-1">Email</h3>
-                    <p className="text-slate-600">hello@forgeai.dev</p>
-                    <p className="text-sm text-slate-500 mt-1">We respond within 24 hours</p>
-                  </div>
-                </div>
-
-                <div className="flex items-start gap-4 mb-6 pt-6 border-t border-slate-200">
-                  <div className="bg-cyan-100 p-3 rounded-lg">
-                    <Phone className="h-6 w-6 text-cyan-600" />
-                  </div>
-                  <div>
-                    <h3 className="font-semibold text-slate-900 mb-1">Phone</h3>
-                    <p className="text-slate-600">+91 (555) 123-4567</p>
-                    <p className="text-sm text-slate-500 mt-1">Mon-Fri, 9am-6pm IST</p>
-                  </div>
-                </div>
-
-                <div className="flex items-start gap-4 pt-6 border-t border-slate-200">
-                  <div className="bg-indigo-100 p-3 rounded-lg">
-                    <MapPin className="h-6 w-6 text-indigo-600" />
-                  </div>
-                  <div>
-                    <h3 className="font-semibold text-slate-900 mb-1">Location</h3>
-                    <p className="text-slate-600">Bangalore, India</p>
-                    <p className="text-sm text-slate-500 mt-1">Serving globally</p>
-                  </div>
-                </div>
+          {/* Form */}
+          <div className="rounded-[2rem] border border-border bg-foam p-8 shadow-sm">
+            {sent ? (
+              <div className="flex h-full min-h-80 flex-col items-center justify-center text-center">
+                <span className="flex h-16 w-16 items-center justify-center rounded-full bg-caramel/15 text-caramel">
+                  <CheckCircle2 className="h-8 w-8" />
+                </span>
+                <h3 className="mt-5 font-heading text-2xl font-semibold text-espresso">Thanks!</h3>
+                <p className="mt-2 max-w-xs text-mocha/70">
+                  Your message is on its way. We'll be in touch soon — coffee's on us next time.
+                </p>
+                <button
+                  onClick={() => setSent(false)}
+                  className="mt-6 rounded-full border border-border px-6 py-2.5 text-sm font-semibold text-espresso hover:bg-cream"
+                >
+                  Send another
+                </button>
               </div>
-
-              {/* Quick Stats */}
-              <div className="bg-gradient-to-br from-indigo-50 to-cyan-50 p-6 rounded-xl border border-indigo-200">
-                <h3 className="font-semibold text-slate-900 mb-4">Why Contact Us?</h3>
-                <ul className="space-y-3 text-sm text-slate-700">
-                  <li className="flex items-center gap-2">
-                    <span className="text-indigo-600 font-bold">✓</span>
-                    Partnership opportunities
-                  </li>
-                  <li className="flex items-center gap-2">
-                    <span className="text-indigo-600 font-bold">✓</span>
-                    Enterprise solutions
-                  </li>
-                  <li className="flex items-center gap-2">
-                    <span className="text-indigo-600 font-bold">✓</span>
-                    Technical support
-                  </li>
-                  <li className="flex items-center gap-2">
-                    <span className="text-indigo-600 font-bold">✓</span>
-                    Feedback & suggestions
-                  </li>
-                </ul>
-              </div>
-            </div>
-
-            {/* Contact Form */}
-            <div className="bg-white rounded-xl border border-slate-200 p-8 shadow-lg">
-              {success ? (
-                <div className="flex flex-col items-center justify-center py-12">
-                  <div className="bg-green-100 p-4 rounded-full mb-4">
-                    <CheckCircle2 className="h-8 w-8 text-green-600" />
-                  </div>
-                  <h3 className="font-heading text-2xl font-semibold text-slate-900 mb-2">
-                    Message Sent!
-                  </h3>
-                  <p className="text-slate-600 text-center mb-6">
-                    Thank you for reaching out. We'll get back to you within 24 hours.
-                  </p>
-                  <button
-                    onClick={() => setSuccess(false)}
-                    className="text-indigo-600 hover:text-indigo-700 font-medium"
-                  >
-                    Send another message
-                  </button>
-                </div>
-              ) : (
-                <form onSubmit={handleSubmit} className="space-y-5">
-                  {error && (
-                    <div className="p-4 bg-red-50 border border-red-200 rounded-lg flex items-start gap-3">
-                      <AlertCircle className="h-5 w-5 text-red-600 flex-shrink-0 mt-0.5" />
-                      <p className="text-sm text-red-700">{error}</p>
-                    </div>
-                  )}
-
+            ) : (
+              <form
+                className="space-y-5"
+                onSubmit={(e) => {
+                  e.preventDefault();
+                  setSent(true);
+                }}
+              >
+                <h2 className="font-heading text-3xl font-semibold text-espresso">Send a message</h2>
+                <div className="grid gap-5 sm:grid-cols-2">
                   <div>
-                    <label className="block text-sm font-medium text-slate-900 mb-2">
-                      Full Name
-                    </label>
+                    <label className="mb-1.5 block text-sm font-medium text-mocha">Name</label>
                     <input
+                      required
                       type="text"
-                      name="name"
-                      value={formData.name}
-                      onChange={handleChange}
-                      placeholder="John Doe"
-                      className="w-full px-4 py-2 border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-600 transition-all"
-                      disabled={loading}
+                      placeholder="Jane Doe"
+                      className="w-full rounded-xl border border-border bg-background px-4 py-3 text-espresso placeholder:text-mocha/40 focus:border-caramel focus:outline-none focus:ring-2 focus:ring-caramel/30"
                     />
                   </div>
-
                   <div>
-                    <label className="block text-sm font-medium text-slate-900 mb-2">
-                      Email Address
-                    </label>
+                    <label className="mb-1.5 block text-sm font-medium text-mocha">Email</label>
                     <input
+                      required
                       type="email"
-                      name="email"
-                      value={formData.email}
-                      onChange={handleChange}
-                      placeholder="john@example.com"
-                      className="w-full px-4 py-2 border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-600 transition-all"
-                      disabled={loading}
+                      placeholder="jane@email.com"
+                      className="w-full rounded-xl border border-border bg-background px-4 py-3 text-espresso placeholder:text-mocha/40 focus:border-caramel focus:outline-none focus:ring-2 focus:ring-caramel/30"
                     />
                   </div>
-
-                  <div>
-                    <label className="block text-sm font-medium text-slate-900 mb-2">
-                      Message
-                    </label>
-                    <textarea
-                      name="message"
-                      value={formData.message}
-                      onChange={handleChange}
-                      placeholder="Tell us how we can help..."
-                      rows={4}
-                      className="w-full px-4 py-2 border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-600 resize-none transition-all"
-                      disabled={loading}
-                    />
-                  </div>
-
-                  <button
-                    type="submit"
-                    disabled={loading}
-                    className="w-full px-6 py-3 bg-indigo-600 text-white rounded-lg hover:bg-indigo-700 transition-colors font-semibold flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed"
-                  >
-                    {loading ? (
-                      <>
-                        <span className="inline-block animate-spin">⏳</span>
-                        Sending...
-                      </>
-                    ) : (
-                      <>
-                        <Send className="h-5 w-5" />
-                        Send Message
-                      </>
-                    )}
-                  </button>
-
-                  <p className="text-xs text-slate-500 text-center">
-                    We'll respond to your message within 24 hours.
-                  </p>
-                </form>
-              )}
-            </div>
+                </div>
+                <div>
+                  <label className="mb-1.5 block text-sm font-medium text-mocha">Subject</label>
+                  <input
+                    type="text"
+                    placeholder="How can we help?"
+                    className="w-full rounded-xl border border-border bg-background px-4 py-3 text-espresso placeholder:text-mocha/40 focus:border-caramel focus:outline-none focus:ring-2 focus:ring-caramel/30"
+                  />
+                </div>
+                <div>
+                  <label className="mb-1.5 block text-sm font-medium text-mocha">Message</label>
+                  <textarea
+                    required
+                    rows={5}
+                    placeholder="Tell us what's on your mind..."
+                    className="w-full resize-none rounded-xl border border-border bg-background px-4 py-3 text-espresso placeholder:text-mocha/40 focus:border-caramel focus:outline-none focus:ring-2 focus:ring-caramel/30"
+                  />
+                </div>
+                <button
+                  type="submit"
+                  className="group inline-flex w-full items-center justify-center gap-2 rounded-full bg-espresso px-7 py-3.5 text-sm font-semibold text-cream transition-colors hover:bg-mocha"
+                >
+                  Send message
+                  <Send className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+                </button>
+              </form>
+            )}
           </div>
         </div>
       </section>
 
-      <footer className="bg-slate-900 text-slate-400 py-12 px-4 relative z-10">
-        <div className="max-w-6xl mx-auto text-center">
-          <p>&copy; 2026 FORGE.AI. All rights reserved.</p>
-        </div>
-      </footer>
+      <CoffeeFooter />
     </div>
   );
 }

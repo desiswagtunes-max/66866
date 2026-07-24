@@ -10,6 +10,7 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as WomenRouteImport } from './routes/women'
+import { Route as WholesaleRouteImport } from './routes/wholesale'
 import { Route as SportsRouteImport } from './routes/sports'
 import { Route as SignupRouteImport } from './routes/signup'
 import { Route as ShopRouteImport } from './routes/shop'
@@ -17,21 +18,35 @@ import { Route as ShippingPolicyRouteImport } from './routes/shipping-policy'
 import { Route as ReturnPolicyRouteImport } from './routes/return-policy'
 import { Route as PrivacyPolicyRouteImport } from './routes/privacy-policy'
 import { Route as PricingRouteImport } from './routes/pricing'
+import { Route as OrdersRouteImport } from './routes/orders'
 import { Route as NewArrivalsRouteImport } from './routes/new-arrivals'
 import { Route as MethodologyRouteImport } from './routes/methodology'
+import { Route as MenuRouteImport } from './routes/menu'
 import { Route as MenRouteImport } from './routes/men'
 import { Route as LoginRouteImport } from './routes/login'
+import { Route as LocationsRouteImport } from './routes/locations'
 import { Route as KidsRouteImport } from './routes/kids'
 import { Route as JourneyRouteImport } from './routes/journey'
+import { Route as JournalRouteImport } from './routes/journal'
+import { Route as HowItWorksRouteImport } from './routes/how-it-works'
 import { Route as ForgotPasswordRouteImport } from './routes/forgot-password'
 import { Route as FeaturesRouteImport } from './routes/features'
 import { Route as FaqRouteImport } from './routes/faq'
 import { Route as DashboardRouteImport } from './routes/dashboard'
 import { Route as ContactRouteImport } from './routes/contact'
+import { Route as CheckoutRouteImport } from './routes/checkout'
+import { Route as CartRouteImport } from './routes/cart'
+import { Route as BundlesRouteImport } from './routes/bundles'
 import { Route as BlogRouteImport } from './routes/blog'
 import { Route as AuthRouteImport } from './routes/auth'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as ShopIdRouteImport } from './routes/shop.$id'
+import { Route as ShopProductIdRouteImport } from './routes/shop-product.$id'
+import { Route as ProductIdRouteImport } from './routes/product.$id'
+import { Route as MenuIdRouteImport } from './routes/menu.$id'
+import { Route as CustomizeIdRouteImport } from './routes/customize.$id'
+import { Route as BundlesIdRouteImport } from './routes/bundles.$id'
 import { Route as ApiRoadmapRouteImport } from './routes/api.roadmap'
 import { Route as ApiGenerateRoadmapRouteImport } from './routes/api.generate-roadmap'
 import { Route as ApiGatewayRouteImport } from './routes/api.gateway'
@@ -40,6 +55,11 @@ import { Route as ApiAuthRouteImport } from './routes/api.auth'
 const WomenRoute = WomenRouteImport.update({
   id: '/women',
   path: '/women',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const WholesaleRoute = WholesaleRouteImport.update({
+  id: '/wholesale',
+  path: '/wholesale',
   getParentRoute: () => rootRouteImport,
 } as any)
 const SportsRoute = SportsRouteImport.update({
@@ -77,6 +97,11 @@ const PricingRoute = PricingRouteImport.update({
   path: '/pricing',
   getParentRoute: () => rootRouteImport,
 } as any)
+const OrdersRoute = OrdersRouteImport.update({
+  id: '/orders',
+  path: '/orders',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const NewArrivalsRoute = NewArrivalsRouteImport.update({
   id: '/new-arrivals',
   path: '/new-arrivals',
@@ -85,6 +110,11 @@ const NewArrivalsRoute = NewArrivalsRouteImport.update({
 const MethodologyRoute = MethodologyRouteImport.update({
   id: '/methodology',
   path: '/methodology',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MenuRoute = MenuRouteImport.update({
+  id: '/menu',
+  path: '/menu',
   getParentRoute: () => rootRouteImport,
 } as any)
 const MenRoute = MenRouteImport.update({
@@ -97,6 +127,11 @@ const LoginRoute = LoginRouteImport.update({
   path: '/login',
   getParentRoute: () => rootRouteImport,
 } as any)
+const LocationsRoute = LocationsRouteImport.update({
+  id: '/locations',
+  path: '/locations',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const KidsRoute = KidsRouteImport.update({
   id: '/kids',
   path: '/kids',
@@ -105,6 +140,16 @@ const KidsRoute = KidsRouteImport.update({
 const JourneyRoute = JourneyRouteImport.update({
   id: '/journey',
   path: '/journey',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const JournalRoute = JournalRouteImport.update({
+  id: '/journal',
+  path: '/journal',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const HowItWorksRoute = HowItWorksRouteImport.update({
+  id: '/how-it-works',
+  path: '/how-it-works',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ForgotPasswordRoute = ForgotPasswordRouteImport.update({
@@ -132,6 +177,21 @@ const ContactRoute = ContactRouteImport.update({
   path: '/contact',
   getParentRoute: () => rootRouteImport,
 } as any)
+const CheckoutRoute = CheckoutRouteImport.update({
+  id: '/checkout',
+  path: '/checkout',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CartRoute = CartRouteImport.update({
+  id: '/cart',
+  path: '/cart',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BundlesRoute = BundlesRouteImport.update({
+  id: '/bundles',
+  path: '/bundles',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const BlogRoute = BlogRouteImport.update({
   id: '/blog',
   path: '/blog',
@@ -151,6 +211,36 @@ const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
+} as any)
+const ShopIdRoute = ShopIdRouteImport.update({
+  id: '/$id',
+  path: '/$id',
+  getParentRoute: () => ShopRoute,
+} as any)
+const ShopProductIdRoute = ShopProductIdRouteImport.update({
+  id: '/shop-product/$id',
+  path: '/shop-product/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ProductIdRoute = ProductIdRouteImport.update({
+  id: '/product/$id',
+  path: '/product/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MenuIdRoute = MenuIdRouteImport.update({
+  id: '/$id',
+  path: '/$id',
+  getParentRoute: () => MenuRoute,
+} as any)
+const CustomizeIdRoute = CustomizeIdRouteImport.update({
+  id: '/customize/$id',
+  path: '/customize/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BundlesIdRoute = BundlesIdRouteImport.update({
+  id: '/$id',
+  path: '/$id',
+  getParentRoute: () => BundlesRoute,
 } as any)
 const ApiRoadmapRoute = ApiRoadmapRouteImport.update({
   id: '/api/roadmap',
@@ -178,58 +268,88 @@ export interface FileRoutesByFullPath {
   '/about': typeof AboutRoute
   '/auth': typeof AuthRoute
   '/blog': typeof BlogRoute
+  '/bundles': typeof BundlesRouteWithChildren
+  '/cart': typeof CartRoute
+  '/checkout': typeof CheckoutRoute
   '/contact': typeof ContactRoute
   '/dashboard': typeof DashboardRoute
   '/faq': typeof FaqRoute
   '/features': typeof FeaturesRoute
   '/forgot-password': typeof ForgotPasswordRoute
+  '/how-it-works': typeof HowItWorksRoute
+  '/journal': typeof JournalRoute
   '/journey': typeof JourneyRoute
   '/kids': typeof KidsRoute
+  '/locations': typeof LocationsRoute
   '/login': typeof LoginRoute
   '/men': typeof MenRoute
+  '/menu': typeof MenuRouteWithChildren
   '/methodology': typeof MethodologyRoute
   '/new-arrivals': typeof NewArrivalsRoute
+  '/orders': typeof OrdersRoute
   '/pricing': typeof PricingRoute
   '/privacy-policy': typeof PrivacyPolicyRoute
   '/return-policy': typeof ReturnPolicyRoute
   '/shipping-policy': typeof ShippingPolicyRoute
-  '/shop': typeof ShopRoute
+  '/shop': typeof ShopRouteWithChildren
   '/signup': typeof SignupRoute
   '/sports': typeof SportsRoute
+  '/wholesale': typeof WholesaleRoute
   '/women': typeof WomenRoute
   '/api/auth': typeof ApiAuthRoute
   '/api/gateway': typeof ApiGatewayRoute
   '/api/generate-roadmap': typeof ApiGenerateRoadmapRoute
   '/api/roadmap': typeof ApiRoadmapRoute
+  '/bundles/$id': typeof BundlesIdRoute
+  '/customize/$id': typeof CustomizeIdRoute
+  '/menu/$id': typeof MenuIdRoute
+  '/product/$id': typeof ProductIdRoute
+  '/shop-product/$id': typeof ShopProductIdRoute
+  '/shop/$id': typeof ShopIdRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/auth': typeof AuthRoute
   '/blog': typeof BlogRoute
+  '/bundles': typeof BundlesRouteWithChildren
+  '/cart': typeof CartRoute
+  '/checkout': typeof CheckoutRoute
   '/contact': typeof ContactRoute
   '/dashboard': typeof DashboardRoute
   '/faq': typeof FaqRoute
   '/features': typeof FeaturesRoute
   '/forgot-password': typeof ForgotPasswordRoute
+  '/how-it-works': typeof HowItWorksRoute
+  '/journal': typeof JournalRoute
   '/journey': typeof JourneyRoute
   '/kids': typeof KidsRoute
+  '/locations': typeof LocationsRoute
   '/login': typeof LoginRoute
   '/men': typeof MenRoute
+  '/menu': typeof MenuRouteWithChildren
   '/methodology': typeof MethodologyRoute
   '/new-arrivals': typeof NewArrivalsRoute
+  '/orders': typeof OrdersRoute
   '/pricing': typeof PricingRoute
   '/privacy-policy': typeof PrivacyPolicyRoute
   '/return-policy': typeof ReturnPolicyRoute
   '/shipping-policy': typeof ShippingPolicyRoute
-  '/shop': typeof ShopRoute
+  '/shop': typeof ShopRouteWithChildren
   '/signup': typeof SignupRoute
   '/sports': typeof SportsRoute
+  '/wholesale': typeof WholesaleRoute
   '/women': typeof WomenRoute
   '/api/auth': typeof ApiAuthRoute
   '/api/gateway': typeof ApiGatewayRoute
   '/api/generate-roadmap': typeof ApiGenerateRoadmapRoute
   '/api/roadmap': typeof ApiRoadmapRoute
+  '/bundles/$id': typeof BundlesIdRoute
+  '/customize/$id': typeof CustomizeIdRoute
+  '/menu/$id': typeof MenuIdRoute
+  '/product/$id': typeof ProductIdRoute
+  '/shop-product/$id': typeof ShopProductIdRoute
+  '/shop/$id': typeof ShopIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -237,29 +357,44 @@ export interface FileRoutesById {
   '/about': typeof AboutRoute
   '/auth': typeof AuthRoute
   '/blog': typeof BlogRoute
+  '/bundles': typeof BundlesRouteWithChildren
+  '/cart': typeof CartRoute
+  '/checkout': typeof CheckoutRoute
   '/contact': typeof ContactRoute
   '/dashboard': typeof DashboardRoute
   '/faq': typeof FaqRoute
   '/features': typeof FeaturesRoute
   '/forgot-password': typeof ForgotPasswordRoute
+  '/how-it-works': typeof HowItWorksRoute
+  '/journal': typeof JournalRoute
   '/journey': typeof JourneyRoute
   '/kids': typeof KidsRoute
+  '/locations': typeof LocationsRoute
   '/login': typeof LoginRoute
   '/men': typeof MenRoute
+  '/menu': typeof MenuRouteWithChildren
   '/methodology': typeof MethodologyRoute
   '/new-arrivals': typeof NewArrivalsRoute
+  '/orders': typeof OrdersRoute
   '/pricing': typeof PricingRoute
   '/privacy-policy': typeof PrivacyPolicyRoute
   '/return-policy': typeof ReturnPolicyRoute
   '/shipping-policy': typeof ShippingPolicyRoute
-  '/shop': typeof ShopRoute
+  '/shop': typeof ShopRouteWithChildren
   '/signup': typeof SignupRoute
   '/sports': typeof SportsRoute
+  '/wholesale': typeof WholesaleRoute
   '/women': typeof WomenRoute
   '/api/auth': typeof ApiAuthRoute
   '/api/gateway': typeof ApiGatewayRoute
   '/api/generate-roadmap': typeof ApiGenerateRoadmapRoute
   '/api/roadmap': typeof ApiRoadmapRoute
+  '/bundles/$id': typeof BundlesIdRoute
+  '/customize/$id': typeof CustomizeIdRoute
+  '/menu/$id': typeof MenuIdRoute
+  '/product/$id': typeof ProductIdRoute
+  '/shop-product/$id': typeof ShopProductIdRoute
+  '/shop/$id': typeof ShopIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -268,17 +403,25 @@ export interface FileRouteTypes {
     | '/about'
     | '/auth'
     | '/blog'
+    | '/bundles'
+    | '/cart'
+    | '/checkout'
     | '/contact'
     | '/dashboard'
     | '/faq'
     | '/features'
     | '/forgot-password'
+    | '/how-it-works'
+    | '/journal'
     | '/journey'
     | '/kids'
+    | '/locations'
     | '/login'
     | '/men'
+    | '/menu'
     | '/methodology'
     | '/new-arrivals'
+    | '/orders'
     | '/pricing'
     | '/privacy-policy'
     | '/return-policy'
@@ -286,28 +429,43 @@ export interface FileRouteTypes {
     | '/shop'
     | '/signup'
     | '/sports'
+    | '/wholesale'
     | '/women'
     | '/api/auth'
     | '/api/gateway'
     | '/api/generate-roadmap'
     | '/api/roadmap'
+    | '/bundles/$id'
+    | '/customize/$id'
+    | '/menu/$id'
+    | '/product/$id'
+    | '/shop-product/$id'
+    | '/shop/$id'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/about'
     | '/auth'
     | '/blog'
+    | '/bundles'
+    | '/cart'
+    | '/checkout'
     | '/contact'
     | '/dashboard'
     | '/faq'
     | '/features'
     | '/forgot-password'
+    | '/how-it-works'
+    | '/journal'
     | '/journey'
     | '/kids'
+    | '/locations'
     | '/login'
     | '/men'
+    | '/menu'
     | '/methodology'
     | '/new-arrivals'
+    | '/orders'
     | '/pricing'
     | '/privacy-policy'
     | '/return-policy'
@@ -315,28 +473,43 @@ export interface FileRouteTypes {
     | '/shop'
     | '/signup'
     | '/sports'
+    | '/wholesale'
     | '/women'
     | '/api/auth'
     | '/api/gateway'
     | '/api/generate-roadmap'
     | '/api/roadmap'
+    | '/bundles/$id'
+    | '/customize/$id'
+    | '/menu/$id'
+    | '/product/$id'
+    | '/shop-product/$id'
+    | '/shop/$id'
   id:
     | '__root__'
     | '/'
     | '/about'
     | '/auth'
     | '/blog'
+    | '/bundles'
+    | '/cart'
+    | '/checkout'
     | '/contact'
     | '/dashboard'
     | '/faq'
     | '/features'
     | '/forgot-password'
+    | '/how-it-works'
+    | '/journal'
     | '/journey'
     | '/kids'
+    | '/locations'
     | '/login'
     | '/men'
+    | '/menu'
     | '/methodology'
     | '/new-arrivals'
+    | '/orders'
     | '/pricing'
     | '/privacy-policy'
     | '/return-policy'
@@ -344,11 +517,18 @@ export interface FileRouteTypes {
     | '/shop'
     | '/signup'
     | '/sports'
+    | '/wholesale'
     | '/women'
     | '/api/auth'
     | '/api/gateway'
     | '/api/generate-roadmap'
     | '/api/roadmap'
+    | '/bundles/$id'
+    | '/customize/$id'
+    | '/menu/$id'
+    | '/product/$id'
+    | '/shop-product/$id'
+    | '/shop/$id'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -356,29 +536,41 @@ export interface RootRouteChildren {
   AboutRoute: typeof AboutRoute
   AuthRoute: typeof AuthRoute
   BlogRoute: typeof BlogRoute
+  BundlesRoute: typeof BundlesRouteWithChildren
+  CartRoute: typeof CartRoute
+  CheckoutRoute: typeof CheckoutRoute
   ContactRoute: typeof ContactRoute
   DashboardRoute: typeof DashboardRoute
   FaqRoute: typeof FaqRoute
   FeaturesRoute: typeof FeaturesRoute
   ForgotPasswordRoute: typeof ForgotPasswordRoute
+  HowItWorksRoute: typeof HowItWorksRoute
+  JournalRoute: typeof JournalRoute
   JourneyRoute: typeof JourneyRoute
   KidsRoute: typeof KidsRoute
+  LocationsRoute: typeof LocationsRoute
   LoginRoute: typeof LoginRoute
   MenRoute: typeof MenRoute
+  MenuRoute: typeof MenuRouteWithChildren
   MethodologyRoute: typeof MethodologyRoute
   NewArrivalsRoute: typeof NewArrivalsRoute
+  OrdersRoute: typeof OrdersRoute
   PricingRoute: typeof PricingRoute
   PrivacyPolicyRoute: typeof PrivacyPolicyRoute
   ReturnPolicyRoute: typeof ReturnPolicyRoute
   ShippingPolicyRoute: typeof ShippingPolicyRoute
-  ShopRoute: typeof ShopRoute
+  ShopRoute: typeof ShopRouteWithChildren
   SignupRoute: typeof SignupRoute
   SportsRoute: typeof SportsRoute
+  WholesaleRoute: typeof WholesaleRoute
   WomenRoute: typeof WomenRoute
   ApiAuthRoute: typeof ApiAuthRoute
   ApiGatewayRoute: typeof ApiGatewayRoute
   ApiGenerateRoadmapRoute: typeof ApiGenerateRoadmapRoute
   ApiRoadmapRoute: typeof ApiRoadmapRoute
+  CustomizeIdRoute: typeof CustomizeIdRoute
+  ProductIdRoute: typeof ProductIdRoute
+  ShopProductIdRoute: typeof ShopProductIdRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -388,6 +580,13 @@ declare module '@tanstack/react-router' {
       path: '/women'
       fullPath: '/women'
       preLoaderRoute: typeof WomenRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/wholesale': {
+      id: '/wholesale'
+      path: '/wholesale'
+      fullPath: '/wholesale'
+      preLoaderRoute: typeof WholesaleRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/sports': {
@@ -439,6 +638,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PricingRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/orders': {
+      id: '/orders'
+      path: '/orders'
+      fullPath: '/orders'
+      preLoaderRoute: typeof OrdersRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/new-arrivals': {
       id: '/new-arrivals'
       path: '/new-arrivals'
@@ -451,6 +657,13 @@ declare module '@tanstack/react-router' {
       path: '/methodology'
       fullPath: '/methodology'
       preLoaderRoute: typeof MethodologyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/menu': {
+      id: '/menu'
+      path: '/menu'
+      fullPath: '/menu'
+      preLoaderRoute: typeof MenuRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/men': {
@@ -467,6 +680,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LoginRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/locations': {
+      id: '/locations'
+      path: '/locations'
+      fullPath: '/locations'
+      preLoaderRoute: typeof LocationsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/kids': {
       id: '/kids'
       path: '/kids'
@@ -479,6 +699,20 @@ declare module '@tanstack/react-router' {
       path: '/journey'
       fullPath: '/journey'
       preLoaderRoute: typeof JourneyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/journal': {
+      id: '/journal'
+      path: '/journal'
+      fullPath: '/journal'
+      preLoaderRoute: typeof JournalRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/how-it-works': {
+      id: '/how-it-works'
+      path: '/how-it-works'
+      fullPath: '/how-it-works'
+      preLoaderRoute: typeof HowItWorksRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/forgot-password': {
@@ -516,6 +750,27 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ContactRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/checkout': {
+      id: '/checkout'
+      path: '/checkout'
+      fullPath: '/checkout'
+      preLoaderRoute: typeof CheckoutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/cart': {
+      id: '/cart'
+      path: '/cart'
+      fullPath: '/cart'
+      preLoaderRoute: typeof CartRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/bundles': {
+      id: '/bundles'
+      path: '/bundles'
+      fullPath: '/bundles'
+      preLoaderRoute: typeof BundlesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/blog': {
       id: '/blog'
       path: '/blog'
@@ -543,6 +798,48 @@ declare module '@tanstack/react-router' {
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
+    }
+    '/shop/$id': {
+      id: '/shop/$id'
+      path: '/$id'
+      fullPath: '/shop/$id'
+      preLoaderRoute: typeof ShopIdRouteImport
+      parentRoute: typeof ShopRoute
+    }
+    '/shop-product/$id': {
+      id: '/shop-product/$id'
+      path: '/shop-product/$id'
+      fullPath: '/shop-product/$id'
+      preLoaderRoute: typeof ShopProductIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/product/$id': {
+      id: '/product/$id'
+      path: '/product/$id'
+      fullPath: '/product/$id'
+      preLoaderRoute: typeof ProductIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/menu/$id': {
+      id: '/menu/$id'
+      path: '/$id'
+      fullPath: '/menu/$id'
+      preLoaderRoute: typeof MenuIdRouteImport
+      parentRoute: typeof MenuRoute
+    }
+    '/customize/$id': {
+      id: '/customize/$id'
+      path: '/customize/$id'
+      fullPath: '/customize/$id'
+      preLoaderRoute: typeof CustomizeIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/bundles/$id': {
+      id: '/bundles/$id'
+      path: '/$id'
+      fullPath: '/bundles/$id'
+      preLoaderRoute: typeof BundlesIdRouteImport
+      parentRoute: typeof BundlesRoute
     }
     '/api/roadmap': {
       id: '/api/roadmap'
@@ -575,34 +872,77 @@ declare module '@tanstack/react-router' {
   }
 }
 
+interface BundlesRouteChildren {
+  BundlesIdRoute: typeof BundlesIdRoute
+}
+
+const BundlesRouteChildren: BundlesRouteChildren = {
+  BundlesIdRoute: BundlesIdRoute,
+}
+
+const BundlesRouteWithChildren =
+  BundlesRoute._addFileChildren(BundlesRouteChildren)
+
+interface MenuRouteChildren {
+  MenuIdRoute: typeof MenuIdRoute
+}
+
+const MenuRouteChildren: MenuRouteChildren = {
+  MenuIdRoute: MenuIdRoute,
+}
+
+const MenuRouteWithChildren = MenuRoute._addFileChildren(MenuRouteChildren)
+
+interface ShopRouteChildren {
+  ShopIdRoute: typeof ShopIdRoute
+}
+
+const ShopRouteChildren: ShopRouteChildren = {
+  ShopIdRoute: ShopIdRoute,
+}
+
+const ShopRouteWithChildren = ShopRoute._addFileChildren(ShopRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutRoute: AboutRoute,
   AuthRoute: AuthRoute,
   BlogRoute: BlogRoute,
+  BundlesRoute: BundlesRouteWithChildren,
+  CartRoute: CartRoute,
+  CheckoutRoute: CheckoutRoute,
   ContactRoute: ContactRoute,
   DashboardRoute: DashboardRoute,
   FaqRoute: FaqRoute,
   FeaturesRoute: FeaturesRoute,
   ForgotPasswordRoute: ForgotPasswordRoute,
+  HowItWorksRoute: HowItWorksRoute,
+  JournalRoute: JournalRoute,
   JourneyRoute: JourneyRoute,
   KidsRoute: KidsRoute,
+  LocationsRoute: LocationsRoute,
   LoginRoute: LoginRoute,
   MenRoute: MenRoute,
+  MenuRoute: MenuRouteWithChildren,
   MethodologyRoute: MethodologyRoute,
   NewArrivalsRoute: NewArrivalsRoute,
+  OrdersRoute: OrdersRoute,
   PricingRoute: PricingRoute,
   PrivacyPolicyRoute: PrivacyPolicyRoute,
   ReturnPolicyRoute: ReturnPolicyRoute,
   ShippingPolicyRoute: ShippingPolicyRoute,
-  ShopRoute: ShopRoute,
+  ShopRoute: ShopRouteWithChildren,
   SignupRoute: SignupRoute,
   SportsRoute: SportsRoute,
+  WholesaleRoute: WholesaleRoute,
   WomenRoute: WomenRoute,
   ApiAuthRoute: ApiAuthRoute,
   ApiGatewayRoute: ApiGatewayRoute,
   ApiGenerateRoadmapRoute: ApiGenerateRoadmapRoute,
   ApiRoadmapRoute: ApiRoadmapRoute,
+  CustomizeIdRoute: CustomizeIdRoute,
+  ProductIdRoute: ProductIdRoute,
+  ShopProductIdRoute: ShopProductIdRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

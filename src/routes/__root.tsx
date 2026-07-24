@@ -79,14 +79,14 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "SmileCare Dental - AI Receptionist" },
-      { name: "description", content: "SmileCare Dental AI Receptionist - Managing calls, appointments, and patient communications 24/7." },
-      { name: "author", content: "SmileCare Dental" },
-      { property: "og:title", content: "SmileCare Dental - AI Receptionist" },
-      { property: "og:description", content: "AI Receptionist for dental practices - Never miss a call, delight every patient." },
+      { title: "Refresh Coffee — Refresh Your Day, One Cup at a Time" },
+      { name: "description", content: "Refresh Coffee — ethically sourced, expertly roasted specialty coffee. Freshly brewed in-house and delivered to your door." },
+      { name: "author", content: "Refresh Coffee" },
+      { property: "og:title", content: "Refresh Coffee — Refresh Your Day, One Cup at a Time" },
+      { property: "og:description", content: "Ethically sourced, expertly roasted specialty coffee. Freshly brewed and delivered." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:site", content: "@smiledental" },
+      { name: "twitter:site", content: "@refreshcoffee" },
     ],
     links: [
       {

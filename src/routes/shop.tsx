@@ -1,122 +1,135 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useState } from "react";
-import { SlidersHorizontal, X } from "lucide-react";
-import { ProductCard } from "../components/ProductCard";
-import { products } from "../lib/data";
+import { ShoppingBag, Truck, RefreshCw } from "lucide-react";
+import { CoffeeNav } from "../components/CoffeeNav";
+import { CoffeeFooter } from "../components/CoffeeFooter";
+import { shopProducts } from "../lib/coffee-data";
 
 export const Route = createFileRoute("/shop")({
   head: () => ({
     meta: [
-      { title: "Shop — Elite Wear" },
-      { name: "description", content: "Browse the complete Elite Wear collection. Premium footwear for every occasion." },
+      { title: "Shop Beans — Refresh Coffee" },
+      {
+        name: "description",
+        content: "Shop fresh-roasted single origins and blends. Whole bean coffee shipped within 48 hours of roasting.",
+      },
     ],
   }),
   component: ShopPage,
 });
 
+const roasts = ["All", "Light", "Medium", "Medium-Dark", "Dark"] as const;
+
 function ShopPage() {
-  const [activeCategory, setActiveCategory] = useState<string>("All");
-  const [priceRange, setPriceRange] = useState<string>("All");
-  const [showFilters, setShowFilters] = useState(false);
-
-  const categories = ["All", "Men", "Women", "Kids", "Sports"];
-  const priceRanges = ["All", "Under $100", "$100–$200", "$200–$300", "$300+"];
-
-  const filtered = products.filter((p) => {
-    if (activeCategory !== "All" && p.category !== activeCategory) return false;
-    if (priceRange === "Under $100" && p.price >= 100) return false;
-    if (priceRange === "$100–$200" && (p.price < 100 || p.price > 200)) return false;
-    if (priceRange === "$200–$300" && (p.price < 200 || p.price > 300)) return false;
-    if (priceRange === "$300+" && p.price < 300) return false;
-    return true;
-  });
+  const navigate = useNavigate();
+  const [roast, setRoast] = useState<string>("All");
+  const items = roast === "All" ? shopProducts : shopProducts.filter((p) => p.roast === roast);
 
   return (
-    <div className="py-12">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="mb-10">
-          <p className="text-gold text-sm font-medium tracking-[0.3em] uppercase mb-2">Complete Collection</p>
-          <h1 className="font-heading text-4xl md:text-5xl font-medium text-foreground">Shop All</h1>
-        </div>
+    <div className="bg-background">
+      <CoffeeNav />
 
-        <div className="flex flex-col lg:flex-row gap-8">
-          {/* Filters */}
-          <div className="lg:w-64 shrink-0">
+      {/* Header */}
+      <section className="border-b border-border bg-cream">
+        <div className="mx-auto max-w-7xl px-4 py-16 text-center sm:px-6 lg:px-8">
+          <p className="text-sm font-semibold uppercase tracking-widest text-caramel">The Shop</p>
+          <h1 className="mt-3 font-heading text-5xl font-semibold text-espresso md:text-6xl">
+            Fresh-roasted beans, shipped to you
+          </h1>
+          <p className="mx-auto mt-4 max-w-xl text-lg text-mocha/70">
+            Every bag is roasted in small batches and shipped within 48 hours. Free shipping on orders
+            over $35.
+          </p>
+        </div>
+      </section>
+
+      {/* Perks */}
+      <section className="border-b border-border bg-foam">
+        <div className="mx-auto grid max-w-7xl grid-cols-1 gap-6 px-4 py-8 sm:grid-cols-3 sm:px-6 lg:px-8">
+          {[
+            { icon: Truck, title: "Free shipping over $35", text: "Carbon-neutral, 2–4 day delivery" },
+            { icon: RefreshCw, title: "Subscribe & save 10%", text: "Pause or cancel anytime" },
+            { icon: ShoppingBag, title: "Roasted to order", text: "Shipped within 48 hours" },
+          ].map((p) => (
+            <div key={p.title} className="flex items-center gap-4">
+              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-espresso text-cream">
+                <p.icon className="h-5 w-5" />
+              </span>
+              <div>
+                <p className="font-semibold text-espresso">{p.title}</p>
+                <p className="text-sm text-mocha/70">{p.text}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Filter + grid */}
+      <section className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
+        <div className="mb-10 flex flex-wrap items-center justify-center gap-3">
+          <span className="text-sm font-semibold text-mocha/70">Roast:</span>
+          {roasts.map((r) => (
             <button
-              onClick={() => setShowFilters(!showFilters)}
-              className="lg:hidden flex items-center gap-2 text-sm font-medium text-foreground mb-4"
+              key={r}
+              onClick={() => setRoast(r)}
+              className={`rounded-full px-5 py-2 text-sm font-semibold transition-colors ${
+                roast === r
+                  ? "bg-espresso text-cream"
+                  : "border border-border bg-foam text-mocha hover:border-caramel hover:text-caramel"
+              }`}
             >
-              <SlidersHorizontal className="h-4 w-4" />
-              Filters
+              {r}
             </button>
-
-            <div className={`space-y-8 ${showFilters ? "block" : "hidden lg:block"}`}>
-              {/* Category filter */}
-              <div>
-                <h3 className="font-heading text-sm font-medium text-foreground uppercase tracking-wider mb-4">Category</h3>
-                <div className="space-y-2">
-                  {categories.map((cat) => (
-                    <button
-                      key={cat}
-                      onClick={() => setActiveCategory(cat)}
-                      className={`block text-sm w-full text-left py-1 transition-colors ${
-                        activeCategory === cat ? "text-gold font-medium" : "text-muted-foreground hover:text-foreground"
-                      }`}
-                    >
-                      {cat}
-                    </button>
-                  ))}
-                </div>
-              </div>
-
-              {/* Price filter */}
-              <div>
-                <h3 className="font-heading text-sm font-medium text-foreground uppercase tracking-wider mb-4">Price</h3>
-                <div className="space-y-2">
-                  {priceRanges.map((range) => (
-                    <button
-                      key={range}
-                      onClick={() => setPriceRange(range)}
-                      className={`block text-sm w-full text-left py-1 transition-colors ${
-                        priceRange === range ? "text-gold font-medium" : "text-muted-foreground hover:text-foreground"
-                      }`}
-                    >
-                      {range}
-                    </button>
-                  ))}
-                </div>
-              </div>
-
-              {(activeCategory !== "All" || priceRange !== "All") && (
-                <button
-                  onClick={() => {
-                    setActiveCategory("All");
-                    setPriceRange("All");
-                  }}
-                  className="flex items-center gap-1 text-xs text-muted-foreground hover:text-foreground transition-colors"
-                >
-                  <X className="h-3 w-3" /> Clear filters
-                </button>
-              )}
-            </div>
-          </div>
-
-          {/* Product Grid */}
-          <div className="flex-1">
-            <p className="text-sm text-muted-foreground mb-6">{filtered.length} products</p>
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-              {filtered.map((product) => (
-                <ProductCard key={product.id} {...product} />
-              ))}
-            </div>
-            {filtered.length === 0 && (
-              <div className="text-center py-20">
-                <p className="text-muted-foreground">No products match your filters.</p>
-              </div>
-            )}
-          </div>
+          ))}
         </div>
-      </div>
+
+        <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+          {items.map((item) => (
+            <div
+              key={item.id}
+              onClick={() => navigate({ to: `/shop-product/${item.id}` })}
+              className="group flex flex-col overflow-hidden rounded-2xl border border-border bg-foam shadow-sm transition-all hover:-translate-y-1 hover:shadow-xl hover:shadow-espresso/10 cursor-pointer"
+            >
+              <div className="relative overflow-hidden">
+                <img
+                  src={item.image}
+                  alt={item.name}
+                  className="h-52 w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                />
+                {item.tag && (
+                  <span className="absolute left-4 top-4 rounded-full bg-espresso px-3 py-1 text-xs font-semibold text-cream">
+                    {item.tag}
+                  </span>
+                )}
+              </div>
+              <div className="flex flex-1 flex-col p-6">
+                <p className="text-xs font-semibold uppercase tracking-wide text-caramel">{item.origin}</p>
+                <h3 className="mt-1 font-heading text-xl font-semibold text-espresso">{item.name}</h3>
+                <div className="mt-2 flex items-center gap-2">
+                  <span className="rounded-full bg-cream px-2.5 py-0.5 text-xs font-medium text-mocha">
+                    {item.roast} Roast
+                  </span>
+                  <span className="text-xs text-mocha/60">{item.weight}</span>
+                </div>
+                <p className="mt-3 flex-1 text-sm leading-relaxed text-mocha/70">{item.notes}</p>
+                <div className="mt-5 flex items-center justify-between">
+                  <span className="font-heading text-xl font-semibold text-espresso">
+                    ₹{item.price.toLocaleString('en-IN')}
+                  </span>
+                  <button
+                    onClick={() => navigate({ to: "/cart" })}
+                    className="rounded-full bg-espresso px-5 py-2.5 text-sm font-semibold text-cream transition-colors hover:bg-mocha text-center"
+                  >
+                    Add to cart
+                  </button>
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <CoffeeFooter />
     </div>
   );
 }
